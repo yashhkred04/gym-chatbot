@@ -41,7 +41,10 @@ while True:
     question = question.strip().lower()
 
     if "weather" in question:
-        print(weather.get_weather())
+        city = "Dallas"
+        if " in " in question:
+            city = question.split(" in ")[1].strip(" ?").title()
+        print(weather.get_weather(city))
         continue
     
     ## --- 5. END: runs once when the chat ends ---
